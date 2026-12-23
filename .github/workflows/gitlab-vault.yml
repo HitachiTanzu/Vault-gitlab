@@ -47,7 +47,8 @@ jobs:
           jwtGithubAudience: https://github.com/HitachiTanzu
           secrets: |
             secret/data/confluent/gitlab gitlab_token | TF_VAR_gitlab_token ;
-            secret/data/confluent/gitlab project_id2 | TF_VAR_project_id
+         #  secret/data/confluent/gitlab project_id | TF_VAR_project_id
+            secret/data/confluent/gitlab prat_id2 | TF_VAR_project_id
 
       - name: Verify Vault values were loaded
         run: |
