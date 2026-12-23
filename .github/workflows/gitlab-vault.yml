@@ -56,7 +56,7 @@ jobs:
 
       # 4. Initialize Terraform
       - name: Terraform Init
-        run: terraform init -input=false
+        run: terraform init -input=false -reconfigure
 
       # 5. Validate Terraform configuration
       - name: Terraform Validate
