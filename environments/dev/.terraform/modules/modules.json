@@ -1,0 +1,1 @@
+{"Modules":[{"Key":"","Source":"","Dir":"."},{"Key":"project_standards","Source":"gitlab.com/fcb-training/project-standards/aws","Version":"1.0.0","Dir":".terraform/modules/project_standards"}]}
