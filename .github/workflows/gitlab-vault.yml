@@ -48,6 +48,11 @@ jobs:
             secret/data/confluent/gitlab gitlab_token | TF_VAR_gitlab_token ;
             secret/data/confluent/gitlab project_id | TF_VAR_project_id
 
+      - name: Verify Vault values were loaded
+        run: |
+          [ -n "$TF_VAR_project_id" ] && echo "project_id is set (length ${#TF_VAR_project_id})" || echo "project_id is MISSING"
+          [ -n "$TF_VAR_gitlab_token" ] && echo "gitlab_token is set" || echo "gitlab_token is MISSING"
+
       # 4. Initialize Terraform
       - name: Terraform Init
         run: terraform init -input=false
