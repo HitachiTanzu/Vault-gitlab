@@ -54,6 +54,17 @@ jobs:
           [ -n "$TF_VAR_project_id" ] && echo "project_id is set (length ${#TF_VAR_project_id})" || echo "project_id is MISSING"
           [ -n "$TF_VAR_gitlab_token" ] && echo "gitlab_token is set" || echo "gitlab_token is MISSING"
 
+
+      - name: Clean previous Terraform data
+        run: rm -rf .terraform
+
+      - name: Debug backend state
+        run: |
+          pwd
+          ls -la
+          cat .terraform/terraform.tfstate 2>/dev/null | head -20 || echo "no .terraform state"
+          ls *.tf
+
       # 4. Initialize Terraform
       - name: Terraform Init
         run: terraform init -input=false -reconfigure
