@@ -42,7 +42,7 @@ jobs:
         with:
           url: http://vault-dev:8200
           method: jwt
-          role: gitlab-terraform
+          role: confluent-deploy
           jwtGithubAudience: https://github.com/HitachiTanzu
           secrets: |
             secret/data/confluent/gitlab gitlab_token | TF_VAR_gitlab_token ;
