@@ -35,6 +35,7 @@ jobs:
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: "1.14.0"
+          terraform_wrapper: false
 
       # 3. Retrieve GitLab credentials from Vault
       - name: Retrieve GitLab credentials from Vault
