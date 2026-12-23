@@ -8,8 +8,7 @@ module "project_standards" {
 
   #below is the gitlab module stored in gitlab.
   #source  = "gitlab.com/fcb-training/project-standards/aws"
-  
-  version = "1.0.0"
+  #version = "1.0.0"
 
   project_id = var.project_id
   environment = var.environment

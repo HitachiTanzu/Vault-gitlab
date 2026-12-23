@@ -1,0 +1,63 @@
+
+name: GitLab Project Label with Vault
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  terraform:
+    name: Terraform GitLab Project
+    runs-on: [self-hosted, local]
+
+    env:
+      VAULT_ADDR: http://vault-dev:8200
+      TF_VAR_environment: dev
+
+    steps:
+      # 1. Checkout Terraform code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Install Terraform
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.14.0"
+
+      # 3. Retrieve GitLab credentials from Vault
+      - name: Retrieve GitLab credentials from Vault
+        uses: hashicorp/vault-action@v3
+        with:
+          url: http://vault-dev:8200
+          method: jwt
+          role: gitlab-terraform
+          jwtGithubAudience: https://github.com/HitachiTanzu
+          secrets: |
+            secret/data/confluent/gitlab gitlab_token | TF_VAR_gitlab_token ;
+            secret/data/confluent/gitlab project_id | TF_VAR_project_id
+
+      # 4. Initialize Terraform
+      - name: Terraform Init
+        run: terraform init -input=false
+
+      # 5. Validate Terraform configuration
+      - name: Terraform Validate
+        run: terraform validate
+
+      # 6. Generate Terraform plan
+      - name: Terraform Plan
+        run: terraform plan -input=false -out=tfplan
+
+      # 7. Apply only on main
+      - name: Terraform Apply
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: terraform apply -input=false -auto-approve tfplan
